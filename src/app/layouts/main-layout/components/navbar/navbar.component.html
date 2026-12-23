@@ -1,0 +1,61 @@
+<nav class="bg-neutral-primary fixed w-full z-20 top-0 inset-0-0 border-b border-default">
+    <div class="max-w-8xl flex  items-center justify-between mx-auto p-1 md:p-1.5">
+        <a href="https://flowbite.com/" class="flex items-center space-x-3 rtl:space-x-reverse">
+            <img src="/image/route.png" class="h-10 rounded-xl" alt="Route Logo" />
+            <span class="self-center text-[22px] text-heading font-bold whitespace-nowrap hidden md:block">Route
+                Posts</span>
+        </a>
+        <div class=" w-fit md:w-auto md:flex  justify-center" id="navbar-default">
+            <ul class="bg-[#F8FAFC] border border-[#d7e1ee] rounded-2xl px-1.5 py-1 flex items-center md:gap-8">
+
+                <a routerLink="/timeline" routerLinkActive="active"
+                    class="flex items-center gap-3 px-3 py-2 hover:bg-white hover:text-black rounded-xl transition-colors duration-300">
+                    <i class="fa-regular fa-house text-xl text-[#45556C]"></i>
+                    <span class="font-bold text-[#45556C] hidden md:block">Feed</span>
+                </a>
+                <a routerLink="/profile" routerLinkActive="active"
+                    class="flex items-center gap-3 px-3 py-2 hover:bg-white hover:text-black rounded-xl transition-colors duration-300">
+                    <i class="fa-regular fa-user text-xl text-[#45556C]"></i>
+                    <span class="text-[#45556C] font-bold hidden md:block">Profile</span>
+                </a>
+                <a routerLink="/notification" routerLinkActive="active"
+                    class="flex items-center gap-3 px-3 py-2 hover:bg-white hover:text-black rounded-xl transition-colors duration-300">
+                    <i class="fa-regular fa-comment text-xl text-[#45556C]"></i>
+                    <span class="text-[#45556C] font-bold hidden md:block">Notifications</span>
+                </a>
+
+            </ul>
+        </div>
+
+        <div class="relative">
+            <a (click)="Dropmenu = !Dropmenu"
+                class="flex items-center gap-3 bg-[#F8FAFC] px-2 py-1.5 md:px-3.5 md:py-2.5 rounded-4xl border border-[#d7e1ee] cursor-pointer group hover:bg-[#bad9ea] transition-colors duration-300">
+                <img src="/image/default-profile.png" class="h-9 rounded-full" alt="profile png">
+                <span
+                    class="font-bold text-[#45556C] group-hover:text-white transition-colors duration-300 hidden md:block">ahmed</span>
+                <i class="fa-solid fa-bars text-[#45556C]"></i>
+            </a>
+
+            <div [class.hidden]="!Dropmenu"
+                class="absolute top-18 right-0 p-2.5 w-60 bg-white shadow-xl rounded-2xl flex flex-col">
+
+                <a routerLink="" class="hover:bg-[#F1F5F9] py-2 px-3 rounded-xl transition-colors">
+                    <i class="fa-regular fa-user text-[#314158]"></i>
+                    <span class="ps-3 font-medium text-[#314158]">Profile</span>
+                </a>
+
+                <a routerLink="" class="hover:bg-[#F1F5F9] py-2 px-3 rounded-xl transition-colors">
+                    <i class="fa-solid fa-gear text-[#314158]"></i>
+                    <span class="ps-3 font-medium text-[#314158]">Settings</span>
+                </a>
+                <div class="border border-[#d4dbe3] mt-3"></div>
+
+                <a (click)="logOut()"
+                    class="font-medium text-red-600 my-1 hover:bg-[#FFF1F2] py-2 px-3 rounded-xl transition-colors cursor-pointer">Logout</a>
+
+            </div>
+
+        </div>
+
+    </div>
+</nav>

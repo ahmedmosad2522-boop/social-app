@@ -1,3 +1,49 @@
 /* You can add global styles to this file, and also import other style files */
 
+@import 'flowbite/src/themes/default';
+@plugin 'flowbite/plugin';
+@source "../node_modules/flowbite";
 @import 'tailwindcss';
+@import 'ngx-toastr/toastr';
+
+@theme {
+  --color-mainColor: #00298d;
+  --color-secondaryColor: #f0f2f5;
+}
+/* @utility container {
+  margin-inline: auto;
+} */
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--color-secondaryColor);
+}
+.active {
+  
+  background-color: #fff;
+  border-radius: 13px;
+  color: #00298d;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.active,
+.active i,
+.active span {
+  color: #00298d;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: #000 !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+}
+/* select:focus {
+  outline: none !important;
+  border: none !important;
+}
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+} */

@@ -1,0 +1,100 @@
+<section class="min-h-screen lg:mt-20 sm:py-12 sm:px-6 lg:px-8 mx-auto px-10">
+    <div class=" grid grid-cols-1 mx-auto max-w-8xl lg:grid-cols-12 gap-8 items-start ">
+
+        <!-- <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-36 items-start"> -->
+
+            <div class="lg:col-span-7 order-2 lg:order-1 md:me-7 lg:me-32">
+                <app-auth-left-side></app-auth-left-side>
+            </div>
+
+            <div class="lg:col-span-5 order-1 lg:order-2 w-full bg-white rounded-2xl shadow-xl p-5 sm:p-7">
+
+                <div class="bg-[#F1F5F9] p-1.5 flex items-center gap-4 rounded-xl">
+
+                    <a routerLink="/login" routerLinkActive="active"
+                        class="text-[#293f64] flex-1 py-2.5 px-3 text-center font-bold hover:text-black transition-colors duration-300">Login</a>
+                    <a routerLink="/register" routerLinkActive="active"
+                        class="text-[#293f64] flex-1 py-2.5 px-3 text-center font-bold hover:text-black transition-colors duration-300">Register</a>
+
+                </div>
+
+                <h2 class="text-2xl font-bold pt-4">Log in to Route Posts</h2>
+                <p class="text-[#62748e] pt-1">Log in and continue your social journey.</p>
+
+                <form [formGroup]="loginForm" (ngSubmit)="submitForm()" class="flex flex-col gap-3 pt-4">
+                    <div class="relative w-full">
+                        <div
+                            class="absolute inset-y-0 inset-0 flex items-center ps-3 pointer-events-none text-gray-400">
+                            <i class="fa-regular fa-user"></i>
+                        </div>
+                        <input formControlName="email" type="email" id="Email" placeholder="Email or username"
+                            class="w-full bg-[#F8FAFC] border border-[#dee0e2] rounded-2xl py-3 px-4 ps-10 placeholder:text-gray-400">
+                    </div>
+                    @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+                    <div class="flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+                        role="alert">
+                        <span class="sr-only">Danger</span>
+                        <div>
+                            <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+                                @if (loginForm.get('email')?.hasError('required')) {<li>Email is required.</li>}
+                                @else if (loginForm.get('email')?.hasError('email')) {<li>Please enter a valid email
+                                    address.</li>}
+                            </ul>
+                        </div>
+                    </div>
+                    }
+
+                    <div class="relative w-full">
+                        <div
+                            class="absolute inset-y-0 inset-0 flex items-center ps-3 pointer-events-none text-gray-400">
+                            <i class="fa-solid fa-key"></i>
+                        </div>
+                        <input formControlName="password" type="password" id="Password" placeholder="password"
+                            class="w-full bg-[#F8FAFC] border border-[#dee0e2] rounded-2xl py-3 px-4 ps-10 placeholder:text-gray-400">
+                    </div>
+                    @if(loginForm.get('password')?.invalid && loginForm.get('password')?.touched){
+                    <div class="flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+                        role="alert">
+                        <span class="sr-only">Danger</span>
+                        <div>
+                            <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+                                @if (loginForm.get('password')?.hasError('required')) {
+                                <li>Password is required.</li>
+                                }
+                                @else if (loginForm.get('password')?.hasError('pattern')) {
+                                <li>Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1 special.
+                                </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                    }
+
+
+                    <button type="submit" class="bg-blue-900 p-4 text-[1.125rem] font-bold text-white rounded-2xl cursor-pointer hover:bg-blue-950 transition-colors duration-300
+                        disabled:bg-gray-600 disabled:cursor-not-allowed">
+                        log in
+                        @if(loading){
+                        <i class="fa-solid fa-circle-notch fa-spin"></i>
+                        }
+
+                    </button>
+                    <a routerLink="" class="text-center text-[#002B88] font-bold hover:underline">
+                        Forgot password?
+                    </a>
+                    @if(msgError){
+                    <p class="text-center text-red-600 font-bold bg-red-200 w-1/2 mx-auto p-2 border rounded">
+                        {{msgError}}</p>
+                    }
+
+                    <button type="button" routerLink="/register"
+                        class="cursor-pointer border-2 border-blue-600 rounded-full py-4 text-blue-600 font-bold mt-12 hover:bg-[#F2F2F2] transition-colors duration-200">
+                        Create new account
+                    </button>
+                </form>
+            </div>
+
+       
+
+    </div>
+</section>
